@@ -189,13 +189,18 @@ namespace Shos.CsvHelper
 
         static void AppendLine(this StringBuilder stringBuilder, IEnumerable<string> texts, char separator)
         {
+            var singleEmptyField = false;
             texts.ForEach(
                 (index, text) => {
+                    singleEmptyField = index == 0 && text.Length == 0;
                     if (index != 0)
                         stringBuilder.Append(separator);
                     stringBuilder.Append(text);
                 }
             );
+            // The reader skips blank lines, so a lone empty field needs quotes.
+            if (singleEmptyField)
+                stringBuilder.Append(doubleQuoration, 2);
             stringBuilder.Append(newLine);
         }
 
