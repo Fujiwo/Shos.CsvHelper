@@ -8,19 +8,22 @@
 
 You can install Shos.CsvHelper to your project with [NuGet](https://www.nuget.org) on Visual Studio.
 
-* [NuGet Gallery | Shos.CsvHelper](https://www.nuget.org/packages/Shos.CsvHelper/)
+* [NuGet Gallery | Shos.CsvHelper](https://www.nuget.org/packages/Shos.CsvHelper/) (for .NET 8.0 or later)
+* [NuGet Gallery | Shos.CsvHelper.NetFramework](https://www.nuget.org/packages/Shos.CsvHelper.NetFramework/) (for .NET Framework 4.8 or later)
+
+For .NET Framework, use `Shos.CsvHelper.NetFramework` version `0.1.1.3` instead of `Shos.CsvHelper` in the following examples.
 
 ### Package Manager
 
-    PM>Install-Package Shos.CsvHelper -version 1.0.0.4
+    PM>Install-Package Shos.CsvHelper -version 1.0.0.5
 
 ### .NET CLI
 
-    >dotnet add package Shos.CsvHelper --version 1.0.0.4
+    >dotnet add package Shos.CsvHelper --version 1.0.0.5
 
 ### PackageReference
 
-    <PackageReference Include="Shos.CsvHelper" Version="1.0.0.4" />
+    <PackageReference Include="Shos.CsvHelper" Version="1.0.0.5" />
 
 ## Projects
 
@@ -32,8 +35,8 @@ You can install Shos.CsvHelper to your project with [NuGet](https://www.nuget.or
 
 ### Shos.CsvHelper.NetFramework
 * Csv (comma-separated values) Library for .NET Framework
-* .NET 4.8
-* .NET Framework 4.8 or later
+* Targets .NET Framework 4.8
+* for .NET Framework 4.8 or later
 * Install as a NuGet Package: [NuGet Gallery | Shos.CsvHelper.NetFramework](https://www.nuget.org/packages/Shos.CsvHelper.NetFramework "NuGet Gallery | Shos.CsvHelper.NetFramework")
 
 ### Shos.CsvHelperSample.NetCore
@@ -41,6 +44,20 @@ You can install Shos.CsvHelper to your project with [NuGet](https://www.nuget.or
 
 ### Shos.CsvHelperSample.NetFramework
 * .NET Framework Console Sample for Shos.CsvHelper.NetFramework
+
+### Shos.CsvHelper.Tests
+* Unit tests for Shos.CsvHelper (.NET 10.0)
+* Run with `dotnet test Shos.CsvHelper.Tests`
+
+## Release Notes
+
+### Shos.CsvHelper 1.0.0.5
+* Fixed: a record whose only column is empty was lost when the csv was read back. It is now written as `""` instead of a blank line.
+
+### Shos.CsvHelper.NetFramework 0.1.1.3
+* Fixed: the same problem as in Shos.CsvHelper 1.0.0.5.
+* Added: overloads with `bufferSize` and `leaveOpen` for reading from and writing to streams.
+* Changed: .NET Framework 4.8 or later is now required (previously 4.5.2 or later).
 
 ## Sample
 
