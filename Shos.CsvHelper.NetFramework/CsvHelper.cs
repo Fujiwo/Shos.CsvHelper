@@ -3,7 +3,7 @@
 // .NET Standard 1.3 or later
 //     for .NET Network 4.6 or later, .NET Core 1.1 or later
 //
-// .NET Framework 4.5.2 or later
+// .NET Framework 4.8 or later
 
 namespace Shos.CsvHelper
 {
