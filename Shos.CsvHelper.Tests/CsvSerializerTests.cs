@@ -41,6 +41,23 @@ public class CsvSerializerTests
         Assert.Equal("\uFEFFName\nAlice\n", Encoding.UTF8.GetString(stream.ToArray()));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WriteCsv_RoundTripsAnEmptySingleColumnRecord(bool hasHeader)
+    {
+        var names = new[] { "A", "", "B" };
+        var rows = names.Select(name => new NameRow { Name = name });
+        using var stream = new MemoryStream();
+
+        rows.WriteCsv(stream, bufferSize: 1024, leaveOpen: true, hasHeader: hasHeader);
+        stream.Position = 0;
+        var result = CsvSerializer.ReadCsv<NameRow>(stream, hasHeader);
+
+        Assert.Equal(names, result.Select(row => row.Name));
+        Assert.Contains("\n\"\"\n", Encoding.UTF8.GetString(stream.ToArray()));
+    }
+
     [Fact]
     public void ReadCsv_IgnoresIndexerProperties()
     {
@@ -90,6 +107,11 @@ public class CsvSerializerTests
     {
         public string Name { get; set; } = "";
         public int Count { get; set; }
+    }
+
+    public class NameRow
+    {
+        public string? Name { get; set; }
     }
 
     public class IndexedRow
