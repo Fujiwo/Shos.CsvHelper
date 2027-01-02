@@ -20,6 +20,9 @@
     <language>en-US</language>
     <tags>csv csvhelper comma separated value delimited</tags>
     
+    <dependencies>
+      <group targetFramework=".NETFramework4.8" />
+    </dependencies>
     <frameworkAssemblies>
       <frameworkAssembly assemblyName="System" targetFramework="" />
       <frameworkAssembly assemblyName="System.Core" targetFramework="" />
